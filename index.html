@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f3" />
+  <meta name="description" content="Kalender kegiatan mahasiswa — temukan kegiatan kampus yang sesuai dengan minatmu." />
+  <title>Agenda Kampus — Kalender Kegiatan Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#beranda" aria-label="Agenda Kampus, kembali ke beranda">
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3.5v3M16.5 3.5v3M3.8 9.5h16.4M8 13h2M13 13h2M8 16.5h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>Agenda Kampus</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="main-nav__link main-nav__link--active desktop-nav-link" href="#kegiatan">Kegiatan</a>
+        <a class="main-nav__link" href="#jadwal">Jadwal</a>
+        <a class="main-nav__button desktop-nav-link" href="#minat">Sampaikan minat
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="main-nav__button mobile-nav-link" href="#minat">Minat</a>
+      </nav>
+    </div>
+    <div class="site-header__rule"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">UNIT KEMAHASISWAAN</p>
+          <h1>Kalender Kegiatan<br class="desktop-break" /> Mahasiswa</h1>
+          <p class="hero__description">Cari kegiatan kampus yang sesuai dengan minatmu.</p>
+          <a class="primary-button" href="#kegiatan">Jelajahi kegiatan
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <aside class="index-card" aria-label="Indeks kegiatan">
+          <div class="index-card__header">
+            <span>INDEKS KEGIATAN</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.5v3M16 3.5v3M4 9h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="index-card__items">
+            <div class="index-item"><span class="index-item__number">01</span><span class="index-item__name">Karier</span><span class="index-item__type">SEMINAR</span></div>
+            <div class="index-item"><span class="index-item__number">02</span><span class="index-item__name">Portofolio</span><span class="index-item__type">WORKSHOP</span></div>
+            <div class="index-item"><span class="index-item__number">03</span><span class="index-item__name">Pesisir</span><span class="index-item__type">AKSI SOSIAL</span></div>
+          </div>
+          <p class="index-card__note">Tiga kegiatan, tiga cara untuk ikut terlibat.</p>
+        </aside>
+      </div>
+      <div class="section-rule"></div>
+    </section>
+
+    <section class="activities section-shell" id="kegiatan">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">EKSPLORASI</p>
+          <h2>Temukan kegiatan</h2>
+        </div>
+
+        <div class="activity-tools">
+          <label class="search-box" for="activitySearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="activitySearch" type="search" placeholder="Cari kegiatan…" autocomplete="off" />
+          </label>
+          <div class="filter-list" role="group" aria-label="Filter kategori kegiatan">
+            <button class="filter-button is-active" type="button" data-filter="Semua" aria-pressed="true">Semua</button>
+            <button class="filter-button" type="button" data-filter="Pengembangan diri" aria-pressed="false">Pengembangan diri</button>
+            <button class="filter-button" type="button" data-filter="Akademik" aria-pressed="false">Akademik</button>
+            <button class="filter-button" type="button" data-filter="Sosial" aria-pressed="false">Sosial</button>
+          </div>
+        </div>
+
+        <div class="results-count" id="resultsCount" aria-live="polite">3 kegiatan</div>
+        <div class="event-grid" id="eventGrid" aria-live="polite">
+          <article class="event-card">
+            <div class="event-card__head"><span>01</span><span class="event-card__symbol" aria-hidden="true">▱</span></div>
+            <div class="event-card__body"><p class="event-card__category">Pengembangan diri</p><h3>Seminar karier</h3><p>Dapatkan wawasan karier dan persiapan memasuki dunia kerja.</p></div>
+          </article>
+          <article class="event-card">
+            <div class="event-card__head"><span>02</span><span class="event-card__symbol" aria-hidden="true">▤</span></div>
+            <div class="event-card__body"><p class="event-card__category">Akademik</p><h3>Workshop portofolio</h3><p>Susun karya dan portofolio melalui kegiatan praktik.</p></div>
+          </article>
+          <article class="event-card">
+            <div class="event-card__head"><span>03</span><span class="event-card__symbol" aria-hidden="true">≋</span></div>
+            <div class="event-card__body"><p class="event-card__category">Sosial</p><h3>Aksi bersih pesisir</h3><p>Ikut menjaga kebersihan lingkungan pesisir.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="jadwal">
+      <div class="section-inner schedule__inner">
+        <div class="section-heading">
+          <p class="eyebrow">WAKTU &amp; LOKASI</p>
+          <h2>Jadwal kegiatan</h2>
+        </div>
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <thead><tr><th scope="col">Kegiatan</th><th scope="col">Waktu</th><th scope="col">Lokasi</th></tr></thead>
+            <tbody>
+              <tr><td>Seminar karier</td><td>09.00</td><td>Aula FTTK</td></tr>
+              <tr><td>Workshop portofolio</td><td>13.00</td><td>Lab Komputer</td></tr>
+              <tr><td>Aksi bersih pesisir</td><td>08.00</td><td>Titik kumpul kampus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="interest section-shell" id="minat">
+      <div class="section-inner interest__inner">
+        <div class="interest__intro">
+          <h2>Sampaikan minat</h2>
+          <p>Ingin ikut kegiatan atau punya pertanyaan? Pilih topik dan tulis pesanmu di formulir ini.</p>
+        </div>
+
+        <form class="interest-form" id="interestForm">
+          <div class="form-row form-row--identity">
+            <div class="form-field">
+              <label for="fullName">Nama</label>
+              <input id="fullName" name="name" type="text" placeholder="Nama lengkap" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="nama@contoh.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <fieldset class="topic-fieldset">
+            <legend>Topik</legend>
+            <div class="topic-options">
+              <label class="topic-option"><input type="radio" name="topic" value="Pendaftaran" required /><span>Pendaftaran</span></label>
+              <label class="topic-option"><input type="radio" name="topic" value="Kolaborasi" /><span>Kolaborasi</span></label>
+              <label class="topic-option"><input type="radio" name="topic" value="Informasi jadwal" /><span>Informasi jadwal</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-field form-field--message">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" placeholder="Tulis pesanmu di sini…" required></textarea>
+          </div>
+
+          <button class="primary-button submit-button" type="submit">Kirim minat
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-brand"><strong>Agenda Kampus</strong><span>Unit Kemahasiswaan</span></div>
+      <a href="mailto:2501020104@umrah.ac.id">2501020104@umrah.ac.id</a>
+    </div>
+  </footer>
+</body>
+</html>
